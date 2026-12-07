@@ -9,6 +9,7 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import Playlist from './pages/Playlist';
 import Register from './pages/Register';
+import Matching from './pages/Matching';
 
 import '@ionic/react/css/core.css';
 import '@ionic/react/css/display.css';
@@ -32,6 +33,9 @@ const App: React.FC = () => (
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/playlist" element={<ProtectedRoute><Playlist /></ProtectedRoute>} />
           <Route path="/admin" element={<ProtectedRoute adminOnly><Admin /></ProtectedRoute>} />
+          <Route path="/matching" element={<ProtectedRoute><Matching /></ProtectedRoute>} />
+       
+
         </IonRouterOutlet>
       </IonReactRouter>
     </AuthProvider>

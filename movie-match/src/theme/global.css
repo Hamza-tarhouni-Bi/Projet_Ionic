@@ -290,3 +290,24 @@ body, ion-app { background: #0b0b14; }
   color: #fff; font-family: inherit; font-size: 0.95rem; outline: none; resize: vertical;
 }
 .area:focus { border-color: var(--brand-1); }
+
+/* ================= MATCHING ================= */
+.match-list { padding: 8px 18px; }
+.match-card {
+  display: flex; gap: 14px; align-items: center; background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; padding: 14px; margin-bottom: 12px;
+}
+.avatar {
+  width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+  background: var(--brand-gradient); display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+.match-info { flex: 1; min-width: 0; }
+.match-info h3 { margin: 0; font-size: 0.95rem; }
+.bar { height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 6px; margin: 8px 0; overflow: hidden; }
+.bar > div { height: 100%; background: var(--brand-gradient); border-radius: 6px; }
+.score {
+  font-size: 1.4rem; font-weight: 700; background: var(--brand-gradient);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tag { font-size: 0.65rem; padding: 3px 9px; border-radius: 10px; background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
