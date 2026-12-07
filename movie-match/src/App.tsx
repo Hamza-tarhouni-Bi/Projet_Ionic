@@ -1,20 +1,21 @@
-import { Navigate, Route } from 'react-router-dom';
 import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
+import { Navigate, Route } from 'react-router-dom';
 
-import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
+import { AuthProvider } from './context/AuthContext';
 import Home from './pages/Home';
 import Login from './pages/Login';
-import Register from './pages/Register';
 import Playlist from './pages/Playlist';
+import Register from './pages/Register';
+
 
 import '@ionic/react/css/core.css';
+import '@ionic/react/css/display.css';
 import '@ionic/react/css/normalize.css';
+import '@ionic/react/css/padding.css';
 import '@ionic/react/css/structure.css';
 import '@ionic/react/css/typography.css';
-import '@ionic/react/css/padding.css';
-import '@ionic/react/css/display.css';
 import './theme/variables.css';
 
 setupIonicReact();
@@ -29,6 +30,7 @@ const App: React.FC = () => (
           <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/playlist" element={<ProtectedRoute><Playlist /></ProtectedRoute>} />
+          
         </IonRouterOutlet>
       </IonReactRouter>
     </AuthProvider>

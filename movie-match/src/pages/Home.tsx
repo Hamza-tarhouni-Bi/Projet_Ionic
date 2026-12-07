@@ -1,14 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
-import { IonPage, IonContent, IonFooter, IonIcon, useIonToast } from '@ionic/react';
+import { IonContent, IonFooter, IonIcon, IonPage, useIonToast } from '@ionic/react';
 import {
-  heart, heartOutline, searchOutline, star, logOutOutline, settingsOutline, closeCircle,
+  closeCircle,
+  heart, heartOutline,
+  logOutOutline,
+  searchOutline,
+  settingsOutline,
+  star,
 } from 'ionicons/icons';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { GENRES, getPopular, Movie, searchMovies } from '../services/tmdb';
-import { addFavorite, removeFavorite } from '../services/movies';
-import { logout } from '../services/auth';
-import { useAuth } from '../context/AuthContext';
 import NavBar from '../components/NavBar';
+import { useAuth } from '../context/AuthContext';
+import { logout } from '../services/auth';
+import { addFavorite, getCustomMovies, removeFavorite } from '../services/movies';
+import { GENRES, getPopular, Movie, searchMovies } from '../services/tmdb';
 
 const FALLBACK = 'https://placehold.co/342x513/151524/9a9ab0?text=Film';
 const GENRE_FILTERS = [28, 35, 18, 878, 27, 10749, 16, 53, 12];
@@ -19,12 +24,18 @@ const Home: React.FC = () => {
   const [present] = useIonToast();
 
   const [movies, setMovies] = useState<Movie[]>([]);
+  const [custom, setCustom] = useState<Movie[]>([]);
   const [query, setQuery] = useState('');
   const [genre, setGenre] = useState<number | null>(null);
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<number | null>(null);
   const reqId = useRef(0);
+
+  // Films ajoutés par l'administrateur (base de départ)
+  useEffect(() => {
+    getCustomMovies().then(setCustom).catch(() => {});
+  }, []);
 
   const fetchMovies = async (p: number, q: string, append: boolean) => {
     const id = ++reqId.current;
@@ -69,8 +80,12 @@ const Home: React.FC = () => {
     navigate('/login', { replace: true });
   };
 
-  const shown = genre ? movies.filter((m) => m.genres.includes(genre)) : movies;
-  const hero = !query && !genre ? movies.find((m) => m.poster) : undefined;
+  // Films de l'admin en premier (sauf pendant une recherche), puis TMDB sans doublons
+  const base = query
+    ? movies
+    : [...custom, ...movies.filter((m) => !custom.some((c) => c.id === m.id))];
+  const shown = genre ? base.filter((m) => m.genres?.includes(genre)) : base;
+  const hero = !query && !genre ? base.find((m) => m.poster) : undefined;
   const grid = hero ? shown.filter((m) => m.id !== hero.id) : shown;
 
   return (
@@ -124,7 +139,7 @@ const Home: React.FC = () => {
               <div className="meta">
                 <span className="rate"><IonIcon icon={star} /> {hero.rating}</span>
                 <span>{hero.year}</span>
-                <span>{hero.genres.slice(0, 2).map((g) => GENRES[g]).filter(Boolean).join(' • ')}</span>
+                <span>{hero.genres?.slice(0, 2).map((g) => GENRES[g]).filter(Boolean).join(' • ')}</span>
               </div>
               <p>{hero.overview.slice(0, 120)}{hero.overview.length > 120 ? '…' : ''}</p>
               <button className="btn-hero" disabled={busyId === hero.id} onClick={() => toggleFav(hero)}>
@@ -147,14 +162,14 @@ const Home: React.FC = () => {
               <div key={m.id} className="card">
                 <div className="poster">
                   <img src={m.poster || FALLBACK} alt={m.title} loading="lazy" />
-                  <span className="rating"><IonIcon icon={star} /> {m.rating}</span>
+                  <span className="rating"><IonIcon icon={star} /> {m.rating ?? 0}</span>
                   <button className={`heart-btn ${fav ? 'on' : ''}`} disabled={busyId === m.id} onClick={() => toggleFav(m)}>
                     <IonIcon icon={fav ? heart : heartOutline} />
                   </button>
                 </div>
                 <div className="info">
                   <b>{m.title}</b>
-                  <span>{m.year || '—'} • {GENRES[m.genres[0]] ?? 'Film'}</span>
+                  <span>{m.year || '—'} • {GENRES[m.genres?.[0]] ?? 'Film'}</span>
                 </div>
               </div>
             );
