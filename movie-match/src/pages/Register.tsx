@@ -73,7 +73,6 @@ const Register: React.FC = () => {
               <div className="field">
                 <label>Prénom</label>
                 <div className="input-box">
-                  <IonIcon icon={personOutline} />
                   <input placeholder="Prénom" value={form.prenom} onChange={set('prenom')} />
                 </div>
               </div>

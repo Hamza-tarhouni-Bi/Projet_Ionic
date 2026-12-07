@@ -7,6 +7,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Playlist from './pages/Playlist';
 
 import '@ionic/react/css/core.css';
 import '@ionic/react/css/normalize.css';
@@ -27,6 +28,7 @@ const App: React.FC = () => (
           <Route path="/register" element={<Register />} />
           <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
           <Route path="/" element={<Navigate to="/login" replace />} />
+          <Route path="/playlist" element={<ProtectedRoute><Playlist /></ProtectedRoute>} />
         </IonRouterOutlet>
       </IonReactRouter>
     </AuthProvider>
